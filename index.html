@@ -50,7 +50,7 @@ function tick(){
   var s=JSON.stringify(d);if(s!==last){if(last)lastAt=Date.now();last=s}
   if(!d||!lastAt||Date.now()-lastAt>15000){draw({});set('msg','بانتظار هاتف البيت…')}
   else if(d.error){draw({});set('msg',d.error)}
-  else{draw(d);set('msg','')}
+  else{draw(d);set('msg','متصل · رد الانفرتر '+d.sec+' ث · نجاح '+d.rate+'%')}
   setTimeout(tick,2000)})}
 document.oncontextmenu=function(){if(confirm('إعادة إدخال الإعدادات؟')){localStorage.clear();location.reload()}return false};
 tick();
