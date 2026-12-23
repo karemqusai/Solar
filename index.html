@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="ltr"><meta charset="utf-8"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>مراقبة الطاقة الشمسية</title>
+<style>html,body{margin:0;height:100%;background:#0a0a0c;overflow:hidden;font-family:Roboto,Arial,sans-serif}
+svg{display:block;width:100%;height:100%}#lw{fill:#ff3b3b}#msg{position:fixed;left:8px;bottom:4px;color:#8fa3bb;font-size:12px}#md{display:none}</style>
+<svg viewBox="95 0 810 460" xmlns="http://www.w3.org/2000/svg">
+<path stroke="#8fa3bb" stroke-width="4" stroke-linecap="round" d="M500 70V150M255 235H455M545 235H745M500 322V378"/>
+<g id="tw" fill="none" stroke="#ff3b3b" stroke-width="2.5"><path d="M484 68L496 4H504L516 68ZM488 50L512 40L492 30L508 18M512 50L488 40L508 30L492 18M468 20H532M462 38H538M478 68H522"/></g>
+<g transform="translate(-10 0)"><g stroke="#2b86ab" stroke-width="5" fill="#3aa0c4"><path d="M150 170L230 183L255 260H180Z"/><path stroke-width="2" stroke="#0b2b3a" d="M163 200L237 209M172 230L246 235M177 175L206 259M204 179L231 259"/><path d="M215 262V278M195 278H236"/></g>
+<circle cx="232" cy="178" r="13" fill="#e9a93c" stroke="#e9a93c" stroke-width="7" stroke-dasharray="4 6"/></g>
+<g><rect x="455" y="150" width="90" height="165" rx="10" fill="#0fb07f"/><rect x="455" y="282" width="90" height="33" fill="#175a78"/><path stroke="#0b3c52" stroke-width="3" d="M472 160v20M481 160v20M490 160v20M499 160v20M508 160v20M517 160v20M526 160v20"/><rect x="480" y="190" width="40" height="22" rx="3" fill="#175a78"/><path fill="#e9a93c" d="M505 228L486 263H499L493 278L515 250H501Z"/><path stroke="#17d196" stroke-width="3" d="M467 292h28M467 299h28M467 306h28"/></g>
+<g transform="translate(-10 0)"><path fill="#e9a93c" d="M824 180h14v30h-14z"/><path fill="#4a86aa" d="M775 225L805 195L835 225V272H775Z"/><path fill="#f0b94a" d="M795 240h22v32h-22z"/><path fill="none" stroke="#2b6d90" stroke-width="7" d="M762 232L805 190L848 232"/></g>
+<rect x="430" y="382" width="134" height="54" rx="7" fill="#0b2b3a" stroke="#2b86ab" stroke-width="4"/><rect x="566" y="397" width="10" height="24" fill="#2b86ab"/><rect id="k0" x="438" y="392" width="19" height="34" rx="2" fill="#17d196"/><rect id="k1" x="461" y="392" width="19" height="34" rx="2" fill="#17d196"/><rect id="k2" x="484" y="392" width="19" height="34" rx="2" fill="#17d196"/><rect id="k3" x="507" y="392" width="19" height="34" rx="2" fill="#17d196"/><rect id="k4" x="530" y="392" width="19" height="34" rx="2" fill="#17d196"/>
+<g id="ag" fill="#fff" style="display:none"><path transform="translate(500 100) rotate(90)" d="M11 0L-9-11-4 0-9 11z"/><path transform="translate(500 128) rotate(90)" d="M11 0L-9-11-4 0-9 11z"/></g><g id="ap" fill="#fff" style="display:none"><path transform="translate(320 235) rotate(0)" d="M11 0L-9-11-4 0-9 11z"/><path transform="translate(390 235) rotate(0)" d="M11 0L-9-11-4 0-9 11z"/></g><g id="al" fill="#fff" style="display:none"><path transform="translate(610 235) rotate(0)" d="M11 0L-9-11-4 0-9 11z"/><path transform="translate(680 235) rotate(0)" d="M11 0L-9-11-4 0-9 11z"/></g>
+<g id="ad" fill="#fff" style="display:none"><path transform="translate(500 340) rotate(-90)" d="M11 0L-9-11-4 0-9 11z"/><path transform="translate(500 364) rotate(-90)" d="M11 0L-9-11-4 0-9 11z"/></g><g id="ac" fill="#fff" style="display:none"><path transform="translate(500 340) rotate(90)" d="M11 0L-9-11-4 0-9 11z"/><path transform="translate(500 364) rotate(90)" d="M11 0L-9-11-4 0-9 11z"/></g>
+<g fill="#fff" font-weight="700" font-size="25" direction="ltr">
+<text id="gv" x="580" y="30" text-anchor="middle">–</text><text id="gh" x="580" y="61" text-anchor="middle">–</text><text id="tp" x="835" y="32" text-anchor="middle">–</text><text id="md" x="835" y="63" text-anchor="middle">–</text><text id="pv" x="195" y="310" text-anchor="middle">–</text><text id="pa" x="195" y="341" text-anchor="middle">–</text><text id="pw" x="195" y="372" text-anchor="middle">–</text><text id="ov" x="795" y="310" text-anchor="middle">–</text><text id="oh" x="795" y="341" text-anchor="middle">–</text><text id="lw" x="795" y="372" text-anchor="middle">–</text><text id="lp" x="795" y="403" text-anchor="middle">–</text><text id="bv" x="640" y="385" text-anchor="middle">–</text><text id="ba" x="640" y="416" text-anchor="middle">–</text><text id="bs" x="640" y="447" text-anchor="middle">–</text></g></svg><div id="msg" dir="rtl">جارٍ الاتصال…</div>
+<script>
+var $=function(i){return document.getElementById(i)},misses=0;
+function set(i,t){if($(i).textContent!==t)$(i).textContent=t}
+function show(i,on){$(i).style.display=on?'':'none'}
+function n(x,k){return Number(x||0).toFixed(k===undefined?1:k)}
+function draw(d){
+  set('gv',n(d.grid)+'V');set('gh',n(d.ghz)+'Hz');set('tp',n(d.temp)+'°C');
+  set('pv',n(d.pvv)+'V');set('pa',n(d.pva)+'A');set('pw',n(d.pv,0)+'W');
+  set('ov',n(d.out)+'V');set('oh',n(d.ohz)+'Hz');set('lw',n(d.load,0)+'W');set('lp',n(d.pct,0)+'%');
+  set('bv',n(d.batt)+'V');set('ba',n(d.discharge>0?d.discharge:d.charge,0)+'A');set('bs',n(d.soc,0)+'%');
+  var on=d.load!==undefined;
+  $('lw').style.fill=!on?'#fff':d.load>d.pv?'#ff3b3b':'#00b000';
+  $('ba').style.fill=d.charge>0?'#00b000':d.discharge>0?'#ff3b3b':'#fff';
+  for(var k=0;k<5;k++)$('k'+k).style.opacity=d.soc>k*20?1:.25;
+  $('tw').style.stroke=d.grid>0?'#4aa3ff':'#ff3b3b';
+  show('ag',d.grid>0);show('ap',d.pv>0);show('al',d.load>0||d.pct>0);
+  show('ac',d.charge>0);show('ad',!(d.charge>0)&&(d.discharge>0||(!(d.grid>0)&&!(d.pv>0)&&d.load>0)));
+}
+function fail(t){if(++misses>2){draw({});set('msg',t)}next()}
+var started=0;
+function next(){setTimeout(tick,Math.max(100,500-(Date.now()-started)))}
+function tick(){
+  started=Date.now();
+  var x=new XMLHttpRequest();x.open('GET','/data');x.timeout=15000;
+  x.onload=function(){var d;try{d=JSON.parse(x.responseText)}catch(e){return fail('رد غير مفهوم')}
+    if(d.error)return fail(d.error);misses=0;draw(d);set('msg','متصل · رد الانفرتر '+d.sec+' ث · نجاح '+d.rate+'%');next()};
+  x.onerror=x.ontimeout=function(){fail('تعذر الوصول إلى الخادم')};
+  x.send();
+}
+document.onclick=function(){var e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e)};
+tick();
+function fit(){document.querySelector("svg").setAttribute("preserveAspectRatio",innerWidth>innerHeight?"none":"xMidYMid meet")}onresize=fit;fit();</script></html>
