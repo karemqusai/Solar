@@ -34,15 +34,24 @@ function draw(d){
 }
 function fail(t){if(++misses>2){draw({});set('msg',t)}next()}
 var started=0;
-function next(){setTimeout(tick,Math.max(100,500-(Date.now()-started)))}
+function ask(k,t){var v=localStorage.getItem(k);if(!v){v=(prompt(t)||'').trim();localStorage.setItem(k,v)}return v}
+var key=ask('key','Web API Key'),db=ask('db','Database URL').replace(/\/+$/,''),email=ask('email','البريد'),pass=ask('pass','كلمة السر');
+var tok=null,tokAt=0,last='',lastAt=0,beat=0;
+function req(m,u,b,ok){var x=new XMLHttpRequest();x.open(m,u);x.timeout=15000;if(m=='POST')x.setRequestHeader('Content-Type','application/json');
+ x.onload=function(){if(x.status!=200){tok=null;return bad('خطأ '+x.status+' — اضغط مطولاً لإعادة الإعدادات')}ok(JSON.parse(x.responseText))};
+ x.onerror=x.ontimeout=function(){bad('لا يوجد اتصال')};x.send(b)}
+function bad(t){draw({});set('msg',t);setTimeout(tick,4000)}
 function tick(){
-  started=Date.now();
-  var x=new XMLHttpRequest();x.open('GET','/data');x.timeout=15000;
-  x.onload=function(){var d;try{d=JSON.parse(x.responseText)}catch(e){return fail('رد غير مفهوم')}
-    if(d.error)return fail(d.error);misses=0;draw(d);set('msg','متصل · رد الانفرتر '+d.sec+' ث · نجاح '+d.rate+'%');next()};
-  x.onerror=x.ontimeout=function(){fail('تعذر الوصول إلى الخادم')};
-  x.send();
-}
-document.onclick=function(){var e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e)};
+ if(document.hidden)return setTimeout(tick,2000);
+ if(!tok||Date.now()-tokAt>3000000)return req('POST','https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+key,
+  JSON.stringify({email:email,password:pass,returnSecureToken:true}),function(r){tok=r.idToken;tokAt=Date.now();tick()});
+ if(Date.now()-beat>5000){beat=Date.now();req('PUT',db+'/seen.json?auth='+tok,'{".sv":"timestamp"}',function(){})}
+ req('GET',db+'/live.json?auth='+tok,null,function(d){
+  var s=JSON.stringify(d);if(s!==last){if(last)lastAt=Date.now();last=s}
+  if(!d||!lastAt||Date.now()-lastAt>15000){draw({});set('msg','بانتظار هاتف البيت…')}
+  else if(d.error){draw({});set('msg',d.error)}
+  else{draw(d);set('msg','')}
+  setTimeout(tick,2000)})}
+document.oncontextmenu=function(){if(confirm('إعادة إدخال الإعدادات؟')){localStorage.clear();location.reload()}return false};
 tick();
-function fit(){document.querySelector("svg").setAttribute("preserveAspectRatio",innerWidth>innerHeight?"none":"xMidYMid meet")}onresize=fit;fit();</script></html>
+</script></html>
